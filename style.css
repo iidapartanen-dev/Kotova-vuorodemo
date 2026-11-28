@@ -1,0 +1,434 @@
+﻿/* style.css – Selkeä ja moderni työnjohtajan kojelauta */
+
+:root {
+    --primary: #000c54; /* Kotovan tummansininen sävymaailma */
+    --primary-light: #eef2ff;
+    --accent: #2563eb;
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Yläpalkki */
+.topbar {
+    background-color: var(--primary);
+    color: #ffffff;
+    padding: 18px 0;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.topbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.topbar h1 {
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.demo-badge {
+    background: rgba(255,255,255,0.2);
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+/* Mittarit */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    padding: 16px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-urgent {
+    border-left: 4px solid var(--danger);
+}
+
+.stat-open {
+    border-left: 4px solid var(--warn);
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+/* Pääasettelu */
+.main-layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 24px;
+    align-items: start;
+    padding-bottom: 40px;
+}
+
+@media (max-width: 900px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+    .panel h2 {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+    }
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+    .panel-header h2 {
+        margin-bottom: 0;
+    }
+
+.buffer-info {
+    font-size: 0.8rem;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.help-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+/* Työntekijäkortit */
+.worker-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: #fafafa;
+}
+
+.worker-sick {
+    background: var(--danger-bg);
+    border-color: #fecaca;
+}
+
+.worker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.worker-hours {
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--accent);
+}
+
+/* Vuorokortit */
+.shift-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #ffffff;
+}
+
+.shift-urgent {
+    border: 2px solid var(--danger);
+    background: var(--danger-bg);
+}
+
+.shift-open {
+    border-left: 4px solid var(--warn);
+}
+
+.shift-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.shift-time {
+    min-width: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.time-text {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.shift-details {
+    flex: 1;
+    min-width: 200px;
+}
+
+.shift-title {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.shift-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.shift-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.worker-select {
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    background: #fff;
+}
+
+/* Suosituslaatikko */
+.recommendation-box {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--primary-light);
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.rec-none {
+    background: #fff;
+    border-color: #fecaca;
+    color: var(--danger);
+}
+
+.rec-reason {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* Merkit (Badges & Pills) */
+.badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #e2e8f0;
+    color: #334155;
+    width: fit-content;
+}
+
+.status-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 12px;
+}
+
+.pill-ok {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.pill-warn {
+    background: var(--warn-bg);
+    color: var(--warn);
+}
+
+.pill-danger {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+/* Painikkeet */
+.btn {
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 8px 14px;
+    transition: opacity 0.15s;
+}
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn-outline-light {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.6);
+    color: #fff;
+}
+
+.btn-outline {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+}
+
+.btn-danger-outline {
+    background: #fff;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+}
+
+/* Lomake */
+.shift-form label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.shift-form input, .shift-form select {
+    width: 100%;
+    padding: 7px 9px;
+    margin-top: 4px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.time-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Loki */
+.logs-list {
+    max-height: 220px;
+    overflow-y: auto;
+    font-family: monospace;
+    font-size: 0.85rem;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.log-entry {
+    padding: 4px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.log-time {
+    color: var(--text-muted);
+    margin-right: 6px;
+}
+
+.log-danger .log-msg {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.log-success .log-msg {
+    color: var(--success);
+}

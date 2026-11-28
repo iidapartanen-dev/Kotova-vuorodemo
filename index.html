@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+
+<html lang="fi">
+<meta charset="UTF-8">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kotova – Siivousvuorojen toiminnanohjaus (Demo)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div>
+                <h1>Kotova Työnjohto <span class="demo-badge">DEMO</span></h1>
+                <p class="subtitle">Päivittäinen vuorosuunnittelu ja poikkeustilanteiden hallinta</p>
+            </div>
+            <button id="resetBtn" class="btn btn-outline-light">Palauta demotila</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Tilannekuva-mittarit -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">Päivän vuorot yhteensä</span>
+                <span class="stat-value" id="statTotal">0</span>
+            </div>
+            <div class="stat-card stat-urgent">
+                <span class="stat-label">Kriittiset (vaatii sijaisen)</span>
+                <span class="stat-value" id="statUrgent">0</span>
+            </div>
+            <div class="stat-card stat-open">
+                <span class="stat-label">Avoimet vuorot</span>
+                <span class="stat-value" id="statOpen">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Työntekijät käytettävissä</span>
+                <span class="stat-value" id="statWorkers">0 / 0</span>
+            </div>
+        </section>
+
+        <div class="main-layout">
+            <!-- Vasen palsta: Työntekijät & Uuden vuoron luonti -->
+            <aside class="sidebar">
+                <section class="panel">
+                    <h2>Tiimi ja kuormitus</h2>
+                    <p class="help-text">Testaa poikkeustilannetta merkitsemällä työntekijä sairaaksi.</p>
+                    <div id="workersList" class="workers-list"></div>
+                </section>
+
+                <section class="panel">
+                    <h2>+ Lisää uusi siivousvuoro</h2>
+                    <form id="addShiftForm" class="shift-form">
+                        <label>
+                            Asiakas / Kohde
+                            <input type="text" id="inputCustomer" placeholder="esim. Perhe Virtanen" required>
+                        </label>
+                        <label>
+                            Alue
+                            <select id="inputArea" required>
+                                <option value="Pitäjänmäki">Pitäjänmäki</option>
+                                <option value="Leppävaara">Leppävaara</option>
+                                <option value="Kallio">Kallio</option>
+                                <option value="Töölö">Töölö</option>
+                            </select>
+                        </label>
+                        <div class="time-row">
+                            <label>
+                                Alkaa
+                                <input type="time" id="inputStart" value="12:00" required>
+                            </label>
+                            <label>
+                                Päättyy
+                                <input type="time" id="inputEnd" value="14:00" required>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Luo vuoro</button>
+                    </form>
+                </section>
+            </aside>
+
+            <!-- Oikea palsta: Päivän työlista ja tapahtumaloki -->
+            <section class="content-area">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Päivän työlista</h2>
+                        <span class="buffer-info">Sääntö: Väh. 30 min siirtymäaika vuorojen välillä</span>
+                    </div>
+                    <div id="shiftsList" class="shifts-list"></div>
+                </div>
+
+                <div class="panel">
+                    <h2>Tapahtumaloki (Audit Trail)</h2>
+                    <div id="logsList" class="logs-list"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Ladataan ensin data ja sitten logiikka -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
