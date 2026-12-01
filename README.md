@@ -18,7 +18,7 @@ Tällöin vapautuneille kohteille on löydettävä nopeasti sijaiset siten, että:
 ## Paikallinen käynnistys
 1. Lataa repositorio ZIP-pakettina tai kloonaa se:
    ```bash
-   git clone https://github.com/iidapartanen-dev/kotova-vuorodemo.git
+   git clone https://github.com/iidapartanen-dev/Kotova-vuorodemo.git
 	```
 
  2. Avaa index.html suoraan selaimessa (esim. Chrome, Edge tai Firefox). Erillistä asennusta tai palvelinta ei tarvita.

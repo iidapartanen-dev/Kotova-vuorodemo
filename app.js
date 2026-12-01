@@ -3,7 +3,7 @@
 const BUFFER_MINUTES = 30; // Vaadittu siirtymäaika keikkojen välillä (min)
 let state = loadState(); // Ladataan alkutila data.js-tiedostosta
 
-// --- 1. APUFUNKTIOT AIKOJEN LASKENTAAN ---
+// ---  APUFUNKTIOT AIKOJEN LASKENTAAN ---
 
 // Muuttaa kellonajan ("08:30") minuuteiksi (510)
 function timeToMinutes(timeStr) {
@@ -16,7 +16,7 @@ function getShiftDurationHours(start, end) {
     return (timeToMinutes(end) - timeToMinutes(start)) / 60;
 }
 
-// Laskee työntekijän senhetkiset päivän työtunnit
+// Laskee työntekijän tämän hetkiset päivän työtunnit
 function getWorkerTotalHours(workerId) {
     return state.shifts
         .filter(s => s.workerId === workerId)
@@ -44,7 +44,7 @@ function getScheduleConflict(workerId, targetShift) {
     return null; // Ei ristiriitaa
 }
 
-// --- 2. ÄLYKÄS SIJAISSUOSITUS-ALGORITMI ---
+// --- SIJAISSUOSITUS ---
 
 function findBestSubstitute(shift) {
     const shiftHours = getShiftDurationHours(shift.start, shift.end);
@@ -86,7 +86,7 @@ function findBestSubstitute(shift) {
     return candidates.length > 0 ? candidates[0] : null;
 }
 
-// --- 3. TOIMINNOT (TYÖNKULUT JA POIKKEUSTILANTEET) ---
+// ---  TOIMINNOT (TYÖNKULUT JA POIKKEUSTILANTEET) ---
 
 function addLog(message, type = 'info') {
     const now = new Date();
@@ -190,7 +190,7 @@ function handleResetDemo() {
     }
 }
 
-// --- 4. KÄYTTÖLIITTYMÄN PIIRTÄMINEN (DOM-PÄIVITYKSET) ---
+// ---  KÄYTTÖLIITTYMÄN PIIRTÄMINEN  ---
 
 function renderAll() {
     renderSummary();
